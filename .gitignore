@@ -1,0 +1,17 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+data/corpus/
+data/traces/
+data/evaluation/results/
+*.pkl
+.DS_Store
+.ruff_cache/
+.coverage
+htmlcov/
+*.bak

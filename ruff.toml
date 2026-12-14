@@ -1,0 +1,6 @@
+# Configuration lint du projet (règles utiles : erreurs, imports, bugs probables)
+line-length = 140
+target-version = "py310"
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E701", "E702", "E731"]
