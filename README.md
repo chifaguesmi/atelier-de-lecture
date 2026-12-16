@@ -4,8 +4,16 @@ Système agentique de recherche d'articles scientifiques (arXiv cs.CL / cs.AI / 
 recherche hybride (dense + BM25 + RRF), reranking, GraphRAG (Neo4j), agents Planner / Graph / Writer / Verifier,
 détection de contradictions, traçabilité JSON et évaluation comparative de 4 configurations.
 
-**100 % local** : Ollama est le seul fournisseur LLM. Aucune API cloud (OpenAI, Anthropic, Groq, Gemini…).
-Embeddings `BAAI/bge-base-en-v1.5`, reranker `BAAI/bge-reranker-v2-m3`, exécutés localement.
+**Inférence auto-hébergée** : les modèles de langage (Qwen via Ollama), les embeddings `BAAI/bge-base-en-v1.5` et le reranker
+`BAAI/bge-reranker-v2-m3` sont open source et exécutés par vous (en local, ou sur un GPU gratuit Kaggle/Colab, voir plus bas).
+Aucune API LLM d'un fournisseur tiers (OpenAI, Anthropic, Groq, Gemini…).
+
+## État du projet (honnête)
+- **Fait et vérifié** : backend FastAPI + frontend React (7 vues), 4 configurations RAG comparables, vérification des citations,
+  détection de contradictions, traçabilité ; **58 tests backend** (couverture ~89 %), 9 tests frontend, lint propre, CI GitHub Actions.
+- **Observé sur une vraie machine** : pile Docker complète (Qdrant, Neo4j, Ollama, API) démarrée, 150 articles indexés, réponses réelles obtenues.
+- **Pas encore fait** : évaluation chiffrée sur un jeu de questions annoté (aucun résultat de qualité n'est revendiqué), mesures de latence sur GPU,
+  corpus plus large pour exploiter le graphe de citations.
 
 Documentation complète : [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md).
 
@@ -16,7 +24,7 @@ Documentation complète : [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md).
 ```
 
 Crée `.env` (mot de passe Neo4j généré), lance les services, télécharge les modèles, initialise les bases,
-ingère 150 articles et exécute le contrôle `preflight`. Ces scripts n'ont pas pu être exécutés dans l'environnement de développement.
+ingère 150 articles et exécute le contrôle `preflight`. Le script `bootstrap.ps1` a été exécuté avec succès sous Windows + Docker Desktop.
 Vérifier à tout moment : `python scripts/preflight.py` (liste ce qui manque et la commande qui le corrige).
 
 ## Démarrage rapide (Docker, étape par étape)
