@@ -36,10 +36,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--negatives", type=Path)
+    ap.add_argument("--reindex", action="store_true",
+                    help="reconstruit les index depuis le corpus local (obligatoire si Qdrant est en mémoire, ex. notebook GPU)")
     a = ap.parse_args()
     from app.config import get_settings
     from app.services import build_services
     sv = build_services(get_settings())
+    if a.reindex:
+        from app.ingestion.pipeline import build_indexes
+        build_indexes(sv.corpus, sv.vector, sv.bm25, sv.graph)
     papers = sv.corpus.all() if hasattr(sv.corpus, "all") else []
     if not papers:
         print("Corpus vide : lancez d'abord l'ingestion.")

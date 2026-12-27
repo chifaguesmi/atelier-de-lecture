@@ -59,8 +59,13 @@ def main() -> None:
     ap.add_argument("--name", default="draft")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--min-corpus", type=int, default=30)
+    ap.add_argument("--reindex", action="store_true",
+                    help="reconstruit index + graphe depuis le corpus local (obligatoire si Qdrant/graphe sont en mémoire, ex. notebook GPU)")
     a = ap.parse_args()
     sv = build_services()
+    if a.reindex:
+        from app.ingestion.pipeline import build_indexes
+        build_indexes(sv.corpus, sv.vector, sv.bm25, sv.graph)
     rnd = random.Random(a.seed)
     papers = sv.corpus.all()
     if len(papers) < a.min_corpus:
